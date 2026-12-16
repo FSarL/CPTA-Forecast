@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pronóstico IFS por zonas de Lima, anticiclón del Pacífico Sur y trasvase de humedad.">
+  <meta name="color-scheme" content="light">
+  <title>Pronóstico para Lima Metropolitana</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="datos.js"></script>
+  <script defer src="tablero.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <header class="barra">
+    <div class="contenedor barra-interior">
+      <div class="marca">
+
+        <span><small>Centro de Pronóstico del Tiempo Atmosférico</small></span>
+      </div>
+      <span class="zona-horaria">Hora de Lima · PET</span>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor" tabindex="-1">
+    <section class="portada" aria-labelledby="titulo">
+      <div>
+        <h1 id="titulo">Pronóstico para Lima Metropolitana</h1>
+        <p>Pronóstico de cinco días y diagnóstico atmosférico del IFS.</p>
+      </div>
+      <dl class="corrida">
+        <div><dt>Corrida IFS</dt><dd id="ciclo">—</dd></div>
+        <div><dt>Tablero generado</dt><dd id="generacion">—</dd></div>
+        <div class="periodo"><dt>Periodo de validez</dt><dd id="periodo">—</dd></div>
+      </dl>
+    </section>
+
+    <noscript><p class="aviso">Activa JavaScript para consultar el tablero.</p></noscript>
+    <p id="error" class="aviso" role="alert" hidden></p>
+    <p id="ifs-expirado" class="aviso aviso-corrida" role="status" hidden></p>
+
+    <div id="aplicacion" hidden>
+      <nav class="navegacion" aria-label="Secciones del tablero">
+        <a href="#integrado" data-vista="integrado">Diagnóstico integrado</a>
+        <a href="#zonas" data-vista="zonas">Pronóstico sectorial</a>
+        <a href="#aparente" data-vista="aparente">Temperatura aparente</a>
+        <a href="#aps" data-vista="aps">Anticiclón del Pacífico Sur</a>
+        <a href="#trasvase" data-vista="trasvase">Transporte transandino</a>
+        <a href="#costa" data-vista="costa">Circulación costera</a>
+        <a href="#nubosidad" data-vista="nubosidad">Nubosidad y satélite</a>
+        <a href="#verificacion" data-vista="verificacion">Verificación</a>
+      </nav>
+
+      <section id="integrado" class="vista" aria-labelledby="titulo-integrado" hidden>
+        <div class="cabecera-vista"><div><h2 id="titulo-integrado">Diagnóstico integrado de condiciones atmosféricas</h2>
+          <p>Reglas exploratorias de apoyo al pronóstico IFS cada 6 h.</p></div>
+          <div class="selectores"><label>Zona<select id="diag-zona"></select></label><label>Día PET<select id="diag-dia"></select></label></div></div>
+        <section class="panel">
+          <div class="panel-cabecera"><h3>Señales por horario</h3><div class="selectores" id="descargas-escenarios">
+            <a class="enlace" href="datos/escenarios_integrados.csv" download>Escenarios</a>
+            <a class="enlace" href="datos/escenarios_evidencias.csv" download>Evidencias</a>
+            <a class="enlace" href="datos/escenarios_diarios.csv" download>Resumen diario</a></div></div>
+          <div class="tabla-contenedor" tabindex="0"><table id="diag-matriz"><thead><tr><th>Hora PET</th><th>A · Transporte y precipitación</th><th>B · Viento costero</th><th>C · Cambio térmico</th><th>D · Nubosidad baja</th></tr></thead><tbody></tbody></table></div>
+          <p id="diag-resumen"></p>
+          <div id="diag-detalle" hidden>
+            <h3 id="diag-titulo"></h3><p id="diag-contexto"></p><p id="diag-limite"></p>
+            <div class="tabla-contenedor tabla-larga" tabindex="0"><table id="diag-evidencia"><thead><tr><th>Variable</th><th>Valor</th><th>Criterio</th><th>Área válida</th><th>Resultado</th><th>Origen y hora</th><th>Observación</th></tr></thead><tbody></tbody></table></div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-cabecera"><div><h3>Advecciones a 850 hPa</h3><p>Tendencias instantáneas en unidades por 6 h. Un círculo abierto indica área válida inferior al mínimo de la regla.</p></div></div>
+          <div class="figuras" id="diag-advecciones"></div>
+        </section>
+        <section class="panel" aria-labelledby="titulo-insumos">
+          <div class="panel-cabecera"><div><h3 id="titulo-insumos">Variables disponibles</h3><p id="estado-integrado" role="status"></p></div>
+            <a class="enlace" data-producto="diagnostico_integrado" href="datos/diagnostico_integrado.csv" download>Tabla maestra</a></div>
+          <div class="tabla-contenedor" tabindex="0"><table id="tabla-integrado"><thead><tr><th>Variable</th><th>Unidad</th><th>Fuente</th><th>Con datos</th><th>Registros</th></tr></thead><tbody></tbody></table></div>
+        </section>
+      </section>
+
+      <section id="zonas" class="vista" aria-labelledby="titulo-zonas">
+        <div class="cabecera-vista">
+          <div>
+            <h2 id="titulo-zonas">Pronóstico por zona</h2>
+            <p id="ventana-dia" aria-live="polite"></p>
+          </div>
+          <div id="zonas-opciones" class="segmentos" role="group" aria-label="Zona de Lima"></div>
+        </div>
+        <div id="dias" class="dias" role="group" aria-label="Día del pronóstico"></div>
+        <dl class="metricas" id="metricas-zona"></dl>
+
+        <div class="paneles-zona">
+          <section class="panel" aria-labelledby="titulo-temperatura">
+            <div class="panel-cabecera">
+              <div><h3 id="titulo-temperatura">Temperatura a 2 m</h3><p>Promedio de la zona cada 3 horas</p></div>
+              <a href="datos/temperatura_zonal.csv" class="enlace" download>CSV</a>
+            </div>
+            <div class="contenedor-grafico">
+              <canvas id="grafico-temperatura" role="img" aria-label="Serie de temperatura"></canvas>
+            </div>
+            <p id="leyenda-temperatura" class="leyenda"><span></span>Día seleccionado <span></span>Temperatura media</p>
+          </section>
+
+          <section class="panel" aria-labelledby="titulo-diario">
+            <div class="panel-cabecera">
+              <div><h3 id="titulo-diario">Cinco días</h3><p>Ventanas de 01:00 a 01:00 PET</p></div>
+              <a href="datos/pronostico_zonal_diario.csv" class="enlace" download>CSV</a>
+            </div>
+            <div class="tabla-contenedor" tabindex="0" aria-label="Tabla de cinco días">
+              <table id="tabla-diaria">
+                <thead><tr><th scope="col">Día</th><th scope="col">Máx.</th><th scope="col">Mín.</th><th scope="col">Media</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="titulo-condiciones">
+          <div class="panel-cabecera">
+            <div><h3 id="titulo-condiciones">Condiciones atmosféricas</h3><p>Humedad, movimiento vertical y continuidad del transporte regional del IFS cada 6 h.</p></div>
+            <a href="datos/condiciones_atmosfericas_zonales.csv" class="enlace" download>CSV</a>
+          </div>
+          <div class="tabla-contenedor" tabindex="0" aria-label="Tabla de condiciones atmosféricas">
+            <table id="tabla-condiciones">
+              <thead><tr><th scope="col">Hora PET</th><th scope="col">HR a 2 m</th><th scope="col">Humedad a 850 hPa</th><th scope="col">Omega a 500 hPa</th><th scope="col">Trasvase regional</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="aparente" class="vista" aria-labelledby="titulo-aparente" hidden>
+        <div class="cabecera-vista"><div><h2 id="titulo-aparente">Temperatura aparente — La Molina</h2>
+          <p>Estimación de la temperatura aparente según la ecuación de Steadman (1994) en condiciones de sombra, aplicada a La Molina siguiendo la metodología descrita por Chávez López.</p>
+          <p>IFS a 0,1° interpolado al observatorio Alexander von Humboldt. La sensación térmica se estima con una formulación general, sin recalibración local.</p></div>
+          <div class="selectores"><a class="enlace" data-producto="temperatura_aparente_avh" href="datos/temperatura_aparente_avh.csv" download>Serie CSV</a>
+            <a class="enlace" data-producto="temperatura_aparente_avh_diaria" href="datos/temperatura_aparente_avh_diaria.csv" download>Diario CSV</a></div></div>
+        <figure class="panel figura" data-figura="temperatura_aparente_avh.png"><img alt="Temperatura ambiental, aparente, humedad relativa y viento durante cinco días" loading="lazy"></figure>
+        <section class="panel"><h3>Extremos y medias de las muestras de tres horas</h3>
+          <div class="tabla-contenedor" tabindex="0"><table id="tabla-aparente"><thead><tr><th>Día PET</th><th>Aire mín. / máx.</th><th>Aparente mín. / máx.</th><th>Aparente media</th></tr></thead><tbody></tbody></table></div>
+        </section>
+
+      </section>
+
+      <section id="aps" class="vista" aria-labelledby="titulo-aps" hidden>
+        <div class="cabecera-vista">
+          <div><h2 id="titulo-aps">Anticiclón del Pacífico Sur</h2><p>Seguimiento del centro y gradiente de presión hacia Lima</p></div>
+          <div class="selectores">
+            <label>Hora de validez<select id="hora-aps"></select></label>
+            <a href="datos/aps_diagnostico.csv" class="enlace" download>Descargar CSV</a>
+          </div>
+        </div>
+        <dl class="metricas" id="metricas-aps"></dl>
+        <div class="figuras">
+          <figure class="panel figura">
+            <figcaption>Gradiente y cortes de presión</figcaption>
+            <a href="datos/aps_gradiente_hovmoller.png"><img src="datos/aps_gradiente_hovmoller.png" alt="Serie del gradiente APS–Lima y cortes latitud–tiempo de presión." loading="lazy"></a>
+          </figure>
+          <figure class="panel figura">
+            <figcaption>Trayectoria del centro</figcaption>
+            <a href="datos/aps_trayectoria.png"><img src="datos/aps_trayectoria.png" alt="Mapa de la trayectoria pronosticada del anticiclón." loading="lazy"></a>
+          </figure>
+        </div>
+      </section>
+
+      <section id="trasvase" class="vista" aria-labelledby="titulo-trasvase" hidden>
+        <div class="cabecera-vista">
+          <div><h2 id="titulo-trasvase">Trasvase de humedad</h2><p>Flujo del sector NE–SE a través del corredor andino</p></div>
+          <div class="selectores">
+            <label>Nivel<select id="nivel-trasvase"></select></label>
+            <label>Hora de validez<select id="hora-trasvase"></select></label>
+            <a href="datos/trasvase_diagnostico.csv" class="enlace" download>Descargar CSV</a>
+          </div>
+        </div>
+        <dl class="metricas" id="metricas-trasvase"></dl>
+        <figure class="panel figura">
+          <div class="panel-cabecera">
+            <div><figcaption>Humedad y viento en tres niveles</figcaption><p>Mapas cada 24 horas · Diagnóstico cada 6 horas</p></div>
+            <label>Hora del mapa<select id="hora-mapa"></select></label>
+          </div>
+          <a id="enlace-mapa"><img id="mapa-trasvase" alt="Mapa de humedad específica y viento."></a>
+        </figure>
+      </section>
+      <section id="costa" class="vista" aria-labelledby="titulo-costa" hidden>
+        <div class="cabecera-vista"><div><h2 id="titulo-costa">Circulación costera</h2><p>IFS a 850 hPa en dos tramos marinos. La componente meridional positiva apunta al norte y la negativa al sur.</p></div>
+          <a class="enlace" data-producto="flujo_norte_850" href="datos/flujo_norte_850.csv" download>CSV</a></div>
+        <div class="figuras">
+          <figure class="panel figura" data-figura="flujo_norte_850_hovmoller.png"><figcaption>Viento y área con flujo del norte</figcaption><img alt="Diagrama de Hovmöller de la circulación costera" loading="lazy"></figure>
+          <figure class="panel figura" data-figura="flujo_norte_850_f000.png"><figcaption>Viento y humedad en la primera validez</figcaption><img alt="Mapa a 850 hPa con vectores y humedad específica" loading="lazy"></figure>
+        </div>
+        <section class="panel"><label>Tramo<select id="tramo-costa"></select></label>
+          <div class="tabla-contenedor" tabindex="0"><table id="tabla-costa"><thead><tr><th>Validez PET</th><th>Viento meridional</th><th>Rumbo de procedencia</th><th>Área con viento del norte</th><th>Área con viento del sur</th><th>Temperatura en flujo del norte</th><th>Humedad en flujo del norte</th></tr></thead><tbody></tbody></table></div>
+        </section>
+      </section>
+
+      <section id="nubosidad" class="vista" aria-labelledby="titulo-nubosidad" hidden>
+        <div class="cabecera-vista">
+          <div><h2 id="titulo-nubosidad">Nubosidad y monitoreo satelital</h2></div>
+        </div>
+
+        <section class="panel" aria-labelledby="titulo-goes">
+          <div class="panel-cabecera"><div><h3 id="titulo-goes">Monitoreo observacional GOES‑19</h3><p>ABI-L2-ACMF, categorías 2 y 3 · Cada 3 h</p><p id="estado-goes" role="status"></p></div>
+            <a id="descarga-monitoreo" class="enlace" href="datos/nubosidad_goes_acmf_zonal.csv" download>CSV</a></div>
+          <div class="figuras">
+            <figure class="figura" data-monitoreo="goes19_serie.png"><figcaption id="periodo-goes">Periodo de la serie</figcaption><img alt="Serie observada de cobertura nubosa en las cuatro zonas" loading="lazy"></figure></div>
+          <div class="selectores selectores-observados"><label>Fecha observada<select id="goes-dia"></select></label><label>Zona observada<select id="goes-zona"></select></label></div>
+          <div class="tabla-contenedor" tabindex="0"><table id="tabla-monitoreo"><thead><tr><th>Hora objetivo PET</th><th>Adquisición PET</th><th>Cobertura observada</th><th>Área válida</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+        </section>
+
+        <section class="panel vista" aria-labelledby="titulo-pronostico-nubes">
+          <div class="panel-cabecera">
+            <div><h3 id="titulo-pronostico-nubes">Pronóstico directo del IFS</h3><p>Cobertura total y de nubes bajas · Malla de 0,1° · Cada 3 h</p><p id="corrida-nubes"></p></div>
+            <div class="selectores"><label>Zona pronosticada<select id="nubes-zona"></select></label><label>Día del pronóstico<select id="nubes-dia"></select></label>
+              <a id="descarga-nubes" class="enlace" href="datos/nubosidad_zonal.csv" download>CSV</a></div>
+          </div>
+          <figure id="figura-nubes" class="figura"><img alt="Series de nubosidad total y baja en las cuatro zonas durante cinco días." loading="lazy"></figure>
+          <div class="tabla-contenedor" tabindex="0" aria-label="Pronóstico de nubosidad">
+            <table id="tabla-nubes"><thead><tr><th scope="col">Hora PET</th><th scope="col">Nubes bajas (%)</th><th scope="col">Nubosidad total (%)</th></tr></thead><tbody></tbody></table>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-fisica-nubes">
+          <div class="panel-cabecera">
+            <div><h3 id="titulo-fisica-nubes">Diagnóstico meteorológico</h3><p>Indicadores cada 6 h · Δθ = θ850 − θ925, indicador exploratorio de estabilidad seca</p></div>
+            <a id="descarga-fisica" class="enlace" href="datos/diagnostico_nubosidad.csv" download>CSV</a>
+          </div>
+          <div class="tabla-contenedor" tabindex="0" aria-label="Indicadores físicos de nubosidad">
+            <table id="tabla-fisica"><thead><tr>
+              <th scope="col">Hora PET</th><th scope="col">HR a 2 m</th><th scope="col">T − Td</th><th scope="col">q925</th><th scope="col">q850</th>
+              <th scope="col">θ925</th><th scope="col">θ850</th><th scope="col">Δθ</th><th scope="col">Viento a 10 m</th>
+              <th scope="col">Viento a 925 hPa</th><th scope="col">Omega a 850 hPa</th><th scope="col">Gradiente costero sur–norte</th>
+            </tr></thead><tbody></tbody></table>
+          </div>
+        </section>
+
+        <section class="panel"><h3>Verificación</h3><p>Consulta la comparación retrospectiva ACMF–TCC en <a href="#verificacion">Verificación meteorológica</a>.</p></section>
+      </section>
+
+      <section id="verificacion" class="vista" aria-labelledby="titulo-verificacion" hidden>
+        <div class="cabecera-vista"><div><h2 id="titulo-verificacion">Verificación meteorológica</h2><p id="estado-verificacion" role="status"></p></div></div>
+        <section class="panel vista" aria-labelledby="titulo-tabla-goes">
+          <div class="panel-cabecera"><div><h3 id="titulo-tabla-goes">ACMF de GOES‑19 frente a TCC del IFS</h3><p>Errores en puntos porcentuales. Validación exploratoria de las corridas disponibles.</p></div>
+            <div class="selectores"><a class="enlace" id="descarga-pares" download>Pares</a>
+              <a class="enlace" id="descarga-metricas" download>Métricas</a></div></div>
+          <div class="selectores"><label>Corrida evaluada<select id="caso-goes"></select></label><label>Método de la tabla<select id="metodo-goes"><option value="malla_ifs_area_comun">Malla IFS y superficie común</option><option value="zonal_directo">Promedios zonales directos</option></select></label>
+            <label>Agrupación<select id="grupo-goes"><option value="zona">Zona</option><option value="hora_lima">Zona y hora de Lima</option><option value="ventana_horizonte_h">Zona y ventana de horizonte</option><option value="horizonte_h">Zona y horizonte exacto</option></select></label></div>
+          <div class="tabla-contenedor tabla-larga" tabindex="0"><table id="tabla-goes"><thead><tr><th>Grupo</th><th>Pares válidos</th><th>Sesgo</th><th>MAE</th><th>RMSE</th><th>Pearson r</th></tr></thead><tbody></tbody></table></div>
+          <p id="metodo-figuras"></p>
+          <div class="figuras">
+            <figure class="figura" data-verificacion="goes19_comparativa.png"><img alt="Series de nubosidad GOES-19 e IFS" loading="lazy"></figure>
+            <figure class="figura" data-verificacion="goes19_ciclo_diurno.png"><img alt="Ciclo diurno medio de nubosidad observada y pronosticada" loading="lazy"></figure>
+          </div>
+          <figure class="figura" data-verificacion="goes19_diferencias.png"><img alt="Matriz de diferencias IFS menos GOES-19" loading="lazy"></figure>
+        </section>
+
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>El tablero se basa en datos y productos del Centro Europeo de Previsiones Meteorológicas a Plazo Medio (ECMWF), procesados para el CPTA.</p>
+      <p><a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF Open Data</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://apps.ecmwf.int/datasets/licences/general/">Condiciones de uso</a></p>
+    </div>
+  </footer>
+</body>
+</html>

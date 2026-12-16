@@ -1,0 +1,50 @@
+variable,unidad,fuente,n_validos,n_total
+adveccion_humedad_850_g_kg_6h,g/kg por 6 h,IFS · Advección horizontal,84,84
+adveccion_termica_850_c_6h,°C/6 h,IFS · Advección horizontal,84,84
+aparente_c,°C,IFS · Punto AVH,20,20
+area_valida_flujo_norte_pct,%,IFS · Circulación costera,42,42
+area_valida_flujo_sur_pct,%,IFS · Circulación costera,42,42
+centro_lat,°,IFS · APS,21,21
+centro_lon,°,IFS · APS,21,21
+cerca_del_borde,indicador,IFS · APS,21,21
+convergencia_media_corredor_kg_kg_s,kg/kg/s,IFS · Transporte transandino,63,63
+delta_theta_850_menos_925_k,K,IFS · Diagnóstico de nubosidad,84,84
+desplazamiento_desde_anterior_km,km,IFS · APS,20,21
+estado,categoría del producto,IFS · Transporte transandino,63,63
+flujo_borde_oeste_conectado_componente_oeste_g_kg_m_s,g/kg·m/s,IFS · Transporte transandino,18,63
+flujo_borde_oeste_hacia_deg,°,IFS · Transporte transandino,63,63
+gradiente_costero_sur_norte_pa_km,Pa/km,IFS · Diagnóstico de nubosidad,21,21
+gradiente_pa_km,Pa/km,IFS · APS,21,21
+hr_2m_pct,%,IFS · Diagnóstico de nubosidad,84,84
+humedad_relativa_pct,%,IFS · Punto AVH,20,20
+nubosidad_baja_pct,%,IFS · Nubosidad zonal,84,84
+nubosidad_total_pct,%,IFS · Nubosidad zonal,84,84
+omega_500_pa_s_medio,Pa/s,IFS · Condiciones zonales,84,84
+omega_850_pa_s,Pa/s,IFS · Diagnóstico de nubosidad,84,84
+pasos_consecutivos_con_senal,pasos de 6 h,IFS · Transporte transandino,63,63
+presion_centro_hpa,hPa,IFS · APS,21,21
+q_850_g_kg,g/kg,IFS · Diagnóstico de nubosidad,84,84
+q_850_media_en_flujo_norte_g_kg,g/kg,IFS · Circulación costera,42,42
+q_925_g_kg,g/kg,IFS · Diagnóstico de nubosidad,84,84
+q_media_corredor_g_kg,g/kg,IFS · Transporte transandino,63,63
+qu_media_corredor_kg_kg_m_s,kg/kg·m/s,IFS · Transporte transandino,63,63
+rapidez_media_ms,m/s,IFS · Circulación costera,42,42
+rumbo_vector_medio_desde_deg,°,IFS · Circulación costera,42,42
+salto,indicador,IFS · APS,20,21
+t_850_media_en_flujo_norte_c,°C,IFS · Circulación costera,42,42
+t_menos_td_2m_c,°C,IFS · Diagnóstico de nubosidad,84,84
+temperatura_c,°C,IFS · Punto AVH,20,20
+temperatura_media_c,°C,IFS · Temperatura zonal,84,84
+theta_850_k,K,IFS · Diagnóstico de nubosidad,84,84
+theta_925_k,K,IFS · Diagnóstico de nubosidad,84,84
+v_media_ms,m/s,IFS · Circulación costera,42,42
+varios_maximos_comparables,indicador,IFS · APS,21,21
+viento_10m_desde_deg,°,IFS · Diagnóstico de nubosidad,84,84
+viento_10m_ms,m/s,IFS · Punto AVH,20,20
+viento_10m_rapidez_ms,m/s,IFS · Diagnóstico de nubosidad,84,84
+viento_10m_u_ms,m/s,IFS · Diagnóstico de nubosidad,84,84
+viento_10m_v_ms,m/s,IFS · Diagnóstico de nubosidad,84,84
+viento_925_desde_deg,°,IFS · Diagnóstico de nubosidad,84,84
+viento_925_rapidez_ms,m/s,IFS · Diagnóstico de nubosidad,84,84
+viento_925_u_ms,m/s,IFS · Diagnóstico de nubosidad,84,84
+viento_925_v_ms,m/s,IFS · Diagnóstico de nubosidad,84,84

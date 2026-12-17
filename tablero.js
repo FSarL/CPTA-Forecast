@@ -633,6 +633,7 @@
   }
 
   const circulacion = datos.productos.flujo_norte_850 ?? [];
+  const costa3h = datos.costa_3h;
   const tramos = { frente_a_lima: "Frente a Lima", costa_al_norte: "Costa al norte" };
   function dibujarCosta() {
     actualizarTabla("tabla-costa", circulacion.filter((f) => f.tramo === id("tramo-costa").value).map((f) =>
@@ -649,13 +650,46 @@
     const paso = id("hora-costa925").value;
     const datosPaso = filas.filter((f) => f.paso_h === paso);
     if (!datosPaso.length) return;
-    id("mapa-costa925").src = `datos/costa925_f${paso.padStart(3, "0")}.png`;
+    if (!costa3h) id("mapa-costa925").src = `datos/costa925_f${paso.padStart(3, "0")}.png`;
     actualizarTabla("tabla-costa925", datosPaso.map((f) => filaTabla(f.tramo, [
       f.estado, medir(f.rapidez_max_ms, "m/s"), vientoDesde(f.direccion_desde_deg), medir(f.area_compatible_pct, "%"),
       medir(f.area_mayor_20_pct, "%"), medir(f.cobertura_pct, "%"), f.celdas_conectadas,
     ])), 8, "Sin resultados válidos");
     const f = datosPaso[0];
     id("contexto-costa925").textContent = `Misma validez · Gradiente costero ${medir(f.gradiente_pa_km, "Pa/km", 3)} · Oeste IFS: LCC ${medir(f.lcc_oeste_pct, "%")}, TCC ${medir(f.tcc_oeste_pct, "%")}, HR a 2 m ${medir(f.hr_oeste_pct, "%")}.`;
+  }
+
+  function dibujarMapasCosteros() {
+    if (!costa3h) {
+      dibujarCosta925();
+      return;
+    }
+    const dia = id("fecha-costa3h").value;
+    const h = id("hora-costa3h").value;
+    const nivel = id("nivel-costa3h").value;
+    const fila = costa3h.registros.find((f) => f.validez_lima.slice(0, 16) === `${dia}T${h}`);
+    const mapa = id("mapa-costa3h");
+    const recurso = fila?.[nivel];
+    mapa.hidden = !recurso;
+    id("falta-costa3h").hidden = Boolean(recurso);
+    if (recurso) {
+      mapa.alt = `Viento y ${nivel === "850" ? "humedad específica" : "rapidez del viento"} a ${nivel} hPa · ${dia}, ${h} PET`;
+      mapa.setAttribute("src", `datos/${recurso}`);
+    } else mapa.removeAttribute("src");
+    const eta = fila ? ` · +${fila.paso_h} h · ${fechaUTC.format(new Date(fila.validez_utc))} UTC` : "";
+    id("validez-costa3h").textContent = `IFS ${fechaUTC.format(new Date(costa3h.inicializacion_utc))} UTC · ${dia} ${h} PET${eta}`;
+    const leyenda = nivel === "850" ? "Sombreado de humedad específica (g/kg)." :
+      "Rapidez (m/s). Contorno amarillo para 8–20 m/s con procedencia ESE–SSO y componente hacia el norte. Magenta por encima de 20 m/s.";
+    const soloMapa = fila && fila.paso_h % 6 !== 0 ? " Esta validez muestra el mapa de pronóstico IFS. El diagnóstico se calcula cada 6 h." : "";
+    id("leyenda-costa3h").textContent = `${leyenda} Las flechas apuntan hacia donde sopla el viento.${soloMapa}`;
+    id("figura-costa3h-hov").hidden = !costa3h.hovmoller;
+    if (costa3h.hovmoller) id("costa3h-hov").setAttribute("src", `datos/${costa3h.hovmoller}`);
+
+    const evaluar925 = nivel === "925" && fila && (revision?.costa925 ?? []).some((f) => Number(f.paso_h) === fila.paso_h);
+    if (evaluar925) {
+      id("hora-costa925").value = String(fila.paso_h);
+      dibujarCosta925();
+    } else id("panel-costa925").hidden = true;
   }
 
   const vocabulario = {
@@ -669,6 +703,7 @@
     omega: ["Velocidad vertical en presión (ω)", "Se expresa en Pa/s. Un valor negativo indica ascenso y uno positivo, descenso."],
     estabilidad: ["Estabilidad estática seca (Δθ₈₅₀−₉₂₅)", "Temperatura potencial seca a 850 hPa menos la de 925 hPa, en kelvin. Identificar una inversión requiere un perfil vertical."],
     adveccion: ["Advecciones a 850 hPa", "Tendencias horizontales instantáneas expresadas en °C/6 h o g/kg/6 h. El signo positivo indica calentamiento o humectación y el negativo, enfriamiento o secamiento. Se exige al menos 80 % de área válida."],
+    flujo_c: ["Circulación marina a 850 hPa", "La fracción del norte (315°–45°) usa solo el área de viento válido. La cobertura usa toda el área marina del tramo. El predominio requiere además que la componente meridional media apunte hacia el sur."],
     delta: ["Cambio en 24 h (Δ24 h)", "Valor pronosticado menos el valor del mismo horario 24 h antes. La evidencia indica si ambos provienen de la misma inicialización."],
     gradiente: ["Gradiente costero fijo (Pa/km)", "Presión al norte menos presión al sur, dividida por la distancia. Un signo negativo indica presión mayor en el extremo sur."],
     gradiente_aps: ["Gradiente APS–Lima (Pa/km)", "Presión del centro del anticiclón menos presión en Lima, dividida por la distancia entre ambos puntos."],
@@ -709,9 +744,9 @@
       metodo: "Compara el signo y el cambio en 24 h del gradiente costero fijo con la componente norte y la rapidez del viento a 10 m. Dos muestras consecutivas respaldan la persistencia. La regla describe intensificación con componente del sur.",
       claves: ["gradiente", "delta", "horizonte", "PET", "UTC"],
       valores: [["gradiente_costero_sur_norte_pa_km", "Gradiente costero", "Pa/km", 3], ["delta_rapidez_24h", "Cambio de rapidez en 24 h", "m/s", 2], ["viento_10m_v_ms", "Componente norte del viento", "m/s", 2]] },
-    C: { titulo: "Cambio de temperatura", icono: "↕", linea: "Evalúa cambios térmicos, nubosidad y advección según día o noche.",
-      metodo: "El disparador es un cambio de al menos 1 °C respecto del mismo horario 24 h antes. El signo del cambio de nubosidad total se interpreta según la hora diurna o nocturna y se contrasta con la advección térmica a 850 hPa.",
-      claves: ["TCC", "delta", "adveccion", "pp", "horizonte", "cobertura"],
+    C: { titulo: "Cambio de temperatura", icono: "↕", linea: "Compara temperatura y nubosidad en 24 h y muestra el contexto de viento marino.",
+      metodo: "El disparador es un cambio de al menos 1 °C respecto del mismo horario 24 h antes. La nubosidad total se contrasta con el régimen diurno o nocturno. El posible ingreso de flujo del norte se describe aparte usando dos tramos de mar y tiempos separados por 6 h.",
+      claves: ["TCC", "delta", "flujo_c", "pp", "q", "horizonte", "cobertura"],
       valores: [["delta_T_24h", "Cambio térmico en 24 h", "°C", 2], ["temperatura_media_c", "Temperatura a 2 m", "°C", 2], ["delta_TCC_24h", "Cambio de nubosidad total", "pp", 2]] },
     D: { titulo: "Nubosidad baja", icono: "☁", linea: "Evalúa respaldo físico a la nubosidad baja pronosticada por IFS.",
       metodo: "Con cobertura baja del IFS de al menos 70 %, combina humedad superficial, estabilidad seca entre 850 y 925 hPa, advección de humedad y persistencia. Describe el respaldo del pronóstico del modelo.",
@@ -739,8 +774,8 @@
   }
 
   function adveccionDeContexto(fila, evidencia) {
-    const variable = { C: "adveccion_termica_850_c_6h", D: "adveccion_humedad_850_g_kg_6h" }[fila.algoritmo];
-    if (!variable || evidenciaActual(fila, evidencia, variable)) return [];
+    const variable = "adveccion_humedad_850_g_kg_6h";
+    if (fila.algoritmo !== "D" || evidenciaActual(fila, evidencia, variable)) return [];
     const dato = datos.productos.diagnostico_integrado?.find((e) =>
       e.variable === variable && e.dominio === fila.zona && e.validez_utc === fila.validez_utc);
     if (!dato) return [];
@@ -761,6 +796,7 @@
     const falla = (v, nivel) => actual(v, nivel)?.resultado === "falso";
     const limitado = f.estado === "datos_insuficientes";
     const cumple = f.estado === "senal_consistente";
+    if (f.algoritmo === "C" && f.subtipo) return f.razon ? `${f.mensaje}. ${f.razon}.` : f.mensaje;
     if (limitado) {
       const causas = f.causas_revision ?? "";
       if (causas.includes("sin_t_menos_24") || f.referencia_24h === "sin_antecedente_exacto") return "Falta el pronóstico válido del mismo horario 24 horas antes.";
@@ -794,7 +830,7 @@
       return causas.slice(0, 3).map((c) => c[0].toUpperCase() + c.slice(1)).join(". ") + ".";
     }
     if (f.algoritmo === "C") {
-      if (f.estado === "sin_senal") return "Sin cambio térmico relevante frente al mismo horario del día anterior.";
+      if (f.estado === "sin_senal") return `${f.razon}.`;
       return f.razon ? `${f.mensaje}. ${f.razon}.` : f.mensaje;
     }
     if (falla("nubosidad_baja_pct")) return "Cobertura nubosa baja inferior al umbral del 70 %.";
@@ -809,7 +845,7 @@
     id("diag-caso").hidden = false;
     id("diag-detalle").open = true;
     id("diag-titulo").textContent = `Evidencia · ${f.algoritmo} · ${reglasDiag[f.algoritmo].titulo} · ${hora.format(new Date(f.validez_lima))} PET`;
-    id("diag-contexto").textContent = [f.mensaje_revision ?? f.mensaje, f.razon, `Reglas ${f.version}`].filter(Boolean).join(" · ");
+    id("diag-contexto").textContent = [f.mensaje_revision ?? f.mensaje, f.algoritmo !== "C" && f.razon, `Reglas ${f.version}`].filter(Boolean).join(" · ");
     id("diag-metodo").textContent = reglasDiag[f.algoritmo].metodo;
     const referencia = { misma_corrida: "Referencia de 24 h de la misma corrida.",
       comparacion_entre_pronosticos: "Referencia de 24 h de otra inicialización IFS.",
@@ -817,6 +853,13 @@
     id("diag-limite").textContent = [referencia, f.superficie && `Datos disponibles · ${f.superficie}`, f.limitacion].filter(Boolean).join(" ");
     ayuda(id("diag-ayuda"), reglasDiag[f.algoritmo].claves, "Variables y unidades de esta evidencia");
     const traducciones = Object.fromEntries(reglasDiag[f.algoritmo].valores.map(([variable, etiqueta]) => [variable, etiqueta]));
+    if (f.algoritmo === "C") Object.assign(traducciones, {
+      contexto_marino_850: "Contexto regional compartido",
+      area_valida_flujo_norte_pct: "Proporción del área válida con viento del norte",
+      v_media_ms: "Componente meridional media",
+      t_850_media_en_flujo_norte_c: "Temperatura del flujo del norte frente a Lima",
+      q_850_media_en_flujo_norte_g_kg: "Humedad específica del flujo del norte frente a Lima",
+    });
     const registros = [...evidencia, ...adveccionDeContexto(f, evidencia)];
     actualizarTabla("diag-evidencia", registros.map((e) => {
       const numerico = valorNumerico(e.valor);
@@ -824,7 +867,9 @@
       const parcial = area !== null && area < 80 - 1e-9 && (e.variable.startsWith("adveccion_") || e.variable === "delta_theta_850_menos_925_k");
       const observacion = [parcial && "Área válida inferior al 80 %. Valor bruto de área parcial, sin representatividad zonal.", e.razon,
         e.calidad_fuente?.replaceAll("_", " ")].filter(Boolean).join(" · ");
-      return filaTabla(advecciones[e.variable] ?? traducciones[e.variable] ?? e.variable.replaceAll("_", " "), [
+      const tramo = { frente_a_lima: "Frente a Lima", costa_al_norte: "Costa al norte" }[e.dominio];
+      const etiqueta = advecciones[e.variable] ?? traducciones[e.variable] ?? e.variable.replaceAll("_", " ");
+      return filaTabla(tramo && (e.variable === "area_valida_flujo_norte_pct" || e.variable === "v_media_ms") ? `${etiqueta} · ${tramo}` : etiqueta, [
         numerico === null ? e.valor || "—" : medir(numerico, e.unidad, 6), e.umbral || "—", medir(area, "%", 1),
         e.resultado.replaceAll("_", " "), `${e.origen} · ${fechaHora.format(new Date(e.tiempo_fuente_utc))} PET${e.inicializacion_fuente_utc && Number(e.horizonte_fuente_h) >= 0 ? ` · IFS ${fechaUTC.format(new Date(e.inicializacion_fuente_utc))} UTC · +${e.horizonte_fuente_h} h` : ""}`, observacion,
       ]);
@@ -916,6 +961,20 @@
         id("diag-titulo").textContent = "Evidencia y archivos del diagnóstico";
       }
       carta.append(titulo, intro, badge, motivo, magnitudes, turno, ver);
+      if (alg === "C" && fila) {
+        const mar = evidenciaActual(fila, evidencia, "contexto_marino_850");
+        if (mar) {
+          const valores = [["t_850_media_en_flujo_norte_c", "T", "°C"], ["q_850_media_en_flujo_norte_g_kg", "q", "g/kg"]]
+            .map(([variable, nombre, unidad]) => {
+              const dato = evidenciaActual(fila, evidencia, variable);
+              return dato?.resultado === "contexto" && valorNumerico(dato.valor) !== null
+                ? `${nombre} ${medir(dato.valor, unidad, 2)}` : null;
+            }).filter(Boolean);
+          const contexto = crear("p", [mar.valor, valores.length ? `850 hPa, ${elegida} PET · ${valores.join(" · ")}` : ""].filter(Boolean).join(". "));
+          contexto.className = "diag-intro";
+          turno.before(contexto);
+        }
+      }
       return carta;
     }));
   }
@@ -986,7 +1045,7 @@
     if (vista === "integrado") dibujarEscenarios();
     if (vista === "nubosidad") { dibujarNubosidad(); dibujarMonitoreo(); }
     if (vista === "verificacion") { dibujarVerificacion(); dibujarMetar(); }
-    if (vista === "costa") dibujarCosta925();
+    if (vista === "costa") dibujarMapasCosteros();
   }
 
   function configurarSegmentos(contenedor, opciones, propiedad) {
@@ -1055,6 +1114,22 @@
   id("nivel-trasvase").addEventListener("change", dibujarTrasvase);
   id("hora-trasvase").addEventListener("change", dibujarTrasvase);
   id("hora-mapa").addEventListener("change", cambiarMapa);
+  if (costa3h) {
+    id("panel-costa3h").hidden = false;
+    id("figuras-costa-previas").hidden = true;
+    id("costa3h-csv").hidden = !costa3h.filas_850;
+    id("mapa-costa925").parentElement.hidden = true;
+    id("hora-costa925").parentElement.hidden = true;
+    const fechas = [...new Set(costa3h.registros.map((f) => f.validez_lima.slice(0, 10)))];
+    const horas = [...new Set(costa3h.registros.map((f) => f.validez_lima.slice(11, 16)))];
+    configurarOpciones(id("fecha-costa3h"), fechas.map((d) => [d, fechaDia.format(diaLocal(d))]), fechas[0]);
+    configurarOpciones(id("hora-costa3h"), horas.map((h) => [h, h]), horas[0]);
+    for (const control of ["fecha-costa3h", "hora-costa3h", "nivel-costa3h"]) id(control).addEventListener("change", dibujarMapasCosteros);
+    id("mapa-costa3h").addEventListener("error", () => {
+      id("mapa-costa3h").hidden = true;
+      id("falta-costa3h").hidden = false;
+    });
+  }
   if (revision) {
     const fuenteMapa = id("fuente-mapa-zonas");
     if (fuenteMapa) fuenteMapa.hidden = false;
@@ -1084,6 +1159,7 @@
     if (!figura.hidden) figura.querySelector("img").src = `datos/${figura.dataset.monitoreo}`;
   }
   for (const figura of document.querySelectorAll("[data-figura]")) {
+    if (costa3h && figura.closest("#figuras-costa-previas")) continue;
     figura.hidden = !datos.figuras.includes(figura.dataset.figura);
     if (!figura.hidden) figura.querySelector("img").src = `datos/${figura.dataset.figura}`;
   }

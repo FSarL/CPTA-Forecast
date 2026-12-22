@@ -9,6 +9,7 @@
     return;
   }
   const revision = datos.revision;
+  const recursoVersionado = (ruta) => datos.version_paquete ? `${ruta}?v=${datos.version_paquete}` : ruta;
 
   const {
     temperatura_zonal: temperatura, pronostico_zonal_diario: diario,
@@ -235,15 +236,15 @@
     const apoyo = conectado ? "Celdas conectadas" : "Celdas válidas del borde oeste";
     dibujarMetricas("metricas-trasvase", [
       ["Diagnóstico regional", estados[fila.estado], `${fila.pasos_consecutivos_con_senal} pasos consecutivos con señal`, "contexto"],
-      ["Transporte hacia", direccion, apoyo, "destacado"],
-      ["Intensidad del transporte", medir(fila[`${prefijo}_magnitud_g_kg_m_s`], "(g/kg)·m/s", 2), apoyo],
+      ["Flujo de humedad hacia", direccion, apoyo, "destacado"],
+      ["Intensidad del flujo de humedad", medir(fila[`${prefijo}_magnitud_g_kg_m_s`], "(g/kg)·m/s", 2), apoyo],
       ["Celdas conectadas", medir(fila.celdas_conectadas_corredor, "", 0), "En el corredor exploratorio"],
     ]);
   }
 
   function cambiarMapa() {
     const paso = id("hora-mapa").value;
-    const ruta = `datos/trasvase_f${paso.padStart(3, "0")}.png`;
+    const ruta = recursoVersionado(`datos/trasvase_f${paso.padStart(3, "0")}.png`);
     id("mapa-trasvase").src = ruta;
     id("mapa-trasvase").alt = `Humedad y viento a 700, 600 y 500 hPa, +${paso} horas de pronóstico.`;
     id("enlace-mapa").href = ruta;
@@ -283,7 +284,7 @@
 
     id("descarga-nubes").hidden = id("figura-nubes").hidden = !directo.length;
     id("descarga-fisica").hidden = !fisica.length;
-    if (directo.length) id("figura-nubes").querySelector("img").src = "datos/nubosidad_zonal.png";
+    if (directo.length) id("figura-nubes").querySelector("img").src = recursoVersionado("datos/nubosidad_zonal.png");
     actualizarTabla("tabla-nubes", directo.filter(porZona).map((f) => filaTabla(hora.format(new Date(f.validez_lima)), [
       medir(f.nubosidad_baja_pct, "%"), medir(f.nubosidad_total_pct, "%"),
     ])), 3, "Pronóstico de nubosidad no disponible");
@@ -353,7 +354,7 @@
       return;
     }
     const dato = monitor.filas.find((f) => f.objetivo_utc === objetivo && f.zona === id("goes-zona").value);
-    imagen.src = `datos/escenas_goes/${escena.archivo}`;
+    imagen.src = recursoVersionado(`datos/escenas_goes/${escena.archivo}`);
     id("escaneo-goes").textContent = `Escaneo ${fechaCompleta.format(new Date(escena.escaneo_utc))} PET · DQF 0 · Área válida en ${textoZona(id("goes-zona").value)} ${medir(dato?.area_valida_pct, "%")}`;
   }
 
@@ -589,7 +590,7 @@
     for (const [tipo, nombre] of [["pares", "goes19_pares_ifs"], ["metricas", "goes19_metricas_ifs"]]) {
       const enlace = id(`archivo-${tipo}-goes`);
       enlace.hidden = u.reciente || !u.caso;
-      if (!enlace.hidden) enlace.href = `datos/verificacion/${u.caso.id}/${nombre}.csv`;
+      if (!enlace.hidden) enlace.href = recursoVersionado(`datos/verificacion/${u.caso.id}/${nombre}.csv`);
     }
   }
 
@@ -674,7 +675,7 @@
     id("falta-costa3h").hidden = Boolean(recurso);
     if (recurso) {
       mapa.alt = `Viento y ${nivel === "850" ? "humedad específica" : "rapidez del viento"} a ${nivel} hPa · ${dia}, ${h} PET`;
-      mapa.setAttribute("src", `datos/${recurso}`);
+      mapa.setAttribute("src", recursoVersionado(`datos/${recurso}`));
     } else mapa.removeAttribute("src");
     const eta = fila ? ` · +${fila.paso_h} h · ${fechaUTC.format(new Date(fila.validez_utc))} UTC` : "";
     id("validez-costa3h").textContent = `IFS ${fechaUTC.format(new Date(costa3h.inicializacion_utc))} UTC · ${dia} ${h} PET${eta}`;
@@ -683,7 +684,7 @@
     const soloMapa = fila && fila.paso_h % 6 !== 0 ? " Esta validez muestra el mapa de pronóstico IFS. El diagnóstico se calcula cada 6 h." : "";
     id("leyenda-costa3h").textContent = `${leyenda} Las flechas apuntan hacia donde sopla el viento.${soloMapa}`;
     id("figura-costa3h-hov").hidden = !costa3h.hovmoller;
-    if (costa3h.hovmoller) id("costa3h-hov").setAttribute("src", `datos/${costa3h.hovmoller}`);
+    if (costa3h.hovmoller) id("costa3h-hov").setAttribute("src", recursoVersionado(`datos/${costa3h.hovmoller}`));
 
     const evaluar925 = nivel === "925" && fila && (revision?.costa925 ?? []).some((f) => Number(f.paso_h) === fila.paso_h);
     if (evaluar925) {
@@ -736,10 +737,10 @@
 
   const horasDiag = ["01:00", "07:00", "13:00", "19:00"];
   const reglasDiag = {
-    A: { titulo: "Transporte desde el este", icono: "←", linea: "Evalúa transporte de humedad desde el este, ascenso y humedad superficial.",
+    A: { titulo: "Flujo de humedad desde el este", icono: "←", linea: "Evalúa flujo de humedad desde el este, ascenso y humedad superficial.",
       metodo: "Evalúa la conexión y persistencia del corredor a 500 hPa, el flujo hacia el oeste, el ascenso y la humedad a 2 m. Los niveles de 600 y 700 hPa aportan contexto. Indica condiciones favorables, sin confirmar precipitación.",
       claves: ["HR", "omega", "q", "hPa", "cobertura"],
-      valores: [["flujo_borde_oeste_conectado_componente_oeste_g_kg_m_s", "Flujo al oeste", "(g/kg)·m/s", 2, "500 hPa"], ["omega_500_pa_s_medio", "Velocidad vertical a 500 hPa", "Pa/s", 3], ["hr_2m_pct", "Humedad relativa", "%", 2]] },
+      valores: [["flujo_borde_oeste_conectado_componente_oeste_g_kg_m_s", "Componente zonal del flujo de humedad hacia el oeste", "(g/kg)·m/s", 2, "500 hPa"], ["omega_500_pa_s_medio", "Velocidad vertical a 500 hPa", "Pa/s", 3], ["hr_2m_pct", "Humedad relativa", "%", 2]] },
     B: { titulo: "Viento costero", icono: "↑", linea: "Evalúa gradiente de presión costero e intensificación del viento del sur.",
       metodo: "Compara el signo y el cambio en 24 h del gradiente costero fijo con la componente norte y la rapidez del viento a 10 m. Dos muestras consecutivas respaldan la persistencia. La regla describe intensificación con componente del sur.",
       claves: ["gradiente", "delta", "horizonte", "PET", "UTC"],
@@ -813,12 +814,12 @@
       return f.razon || "Falta un dato necesario para evaluar el mecanismo.";
     }
     if (f.algoritmo === "A") {
-      if (cumple) return "Condiciones favorables para precipitación potencial por transporte desde el este.";
-      if (falla("estado", "500 hPa")) return "El transporte de humedad a 500 hPa no forma un corredor continuo.";
-      if (falla("flujo_borde_oeste_conectado_componente_oeste_g_kg_m_s", "500 hPa")) return "El corredor se conecta, pero el flujo hacia el oeste no favorece el transporte.";
+      if (cumple) return "Condiciones favorables para precipitación asociadas al flujo de humedad desde el este.";
+      if (falla("estado", "500 hPa")) return "El flujo de humedad a 500 hPa no forma un corredor continuo.";
+      if (falla("flujo_borde_oeste_conectado_componente_oeste_g_kg_m_s", "500 hPa")) return "El corredor se conecta, pero la componente zonal del flujo de humedad hacia el oeste no es positiva.";
       const motivos = [falla("omega_500_pa_s_medio") && "ascenso", falla("hr_2m_pct") && "humedad superficial",
         (falla("pasos_consecutivos_con_senal") || falla("muestras_adyacentes_compatibles")) && "persistencia"].filter(Boolean);
-      return motivos.length ? `Hay transporte desde el este. Falta respaldo de ${motivos.join(" y ")}.` : f.razon;
+      return motivos.length ? `Hay flujo de humedad desde el este. Falta respaldo de ${motivos.join(" y ")}.` : f.razon;
     }
     if (f.algoritmo === "B") {
       if (cumple) return "El gradiente y el viento favorecen una intensificación persistente del flujo del sur.";
@@ -1146,22 +1147,53 @@
   id("ciclo").textContent = `${fechaUTC.format(new Date(datos.inicializacion))} UTC`;
   id("generacion").textContent = `${fechaHora.format(new Date(datos.generacion))} PET`;
   id("periodo").textContent = periodoLima(datos.validez);
+  const escenaReciente = monitor?.adquisiciones.at(-1);
+  id("ultima-escena").textContent = escenaReciente ? `${fechaHora.format(new Date(escenaReciente))} PET` : "Sin datos";
+  if (datos.version_paquete && location.hostname === "fsarl.github.io") {
+    id("tipo-fecha").textContent = "Publicación en Pages";
+    id("generacion").textContent = "Sin confirmar";
+    fetch(recursoVersionado("index.html"), { cache: "no-store" }).then(async (respuesta) => {
+      const fecha = respuesta.headers.get("last-modified");
+      const coincide = (await respuesta.text()).includes(`src="datos.js?v=${datos.version_paquete}"`);
+      if (respuesta.ok && coincide && fecha && Date.parse(fecha) >= Date.parse(datos.generacion)) {
+        id("generacion").textContent = `${fechaCompleta.format(new Date(fecha))} PET`;
+      }
+    }).catch(() => {});
+  }
   const comprobarVigencia = () => {
     const expirado = Date.now() >= Date.parse(datos.validez.at(-1));
-    id("ifs-expirado").hidden = !expirado;
-    if (expirado) id("ifs-expirado").textContent = `Corrida histórica del IFS. Su validez terminó el ${fechaCompleta.format(new Date(datos.validez.at(-1)))} PET. El monitoreo GOES‑19 muestra su propia fecha de actualización.`;
+    const avisos = [];
+    const minuto = 60_000;
+    const ahora = Date.now();
+    // Ventana de proceso tras cada cron UTC, 60 min para IFS y 45 min para GOES.
+    const dia = 1440 * minuto;
+    const esperada = Math.floor((ahora - (11 * 60 + 43 + 60) * minuto) / dia) * dia;
+    if (expirado) {
+      avisos.push(`La validez del IFS terminó el ${fechaCompleta.format(new Date(datos.validez.at(-1)))} PET.`);
+    } else if (Date.parse(datos.inicializacion) < esperada) {
+      avisos.push(`IFS con desfase. Falta la corrida del ${fechaUTC.format(new Date(esperada))} UTC.`);
+    }
+    const intervalo = 180 * minuto;
+    const objetivo = Math.floor((ahora - (35 + 45) * minuto) / intervalo) * intervalo;
+    if (!escenaReciente || Date.parse(escenaReciente) < objetivo - 10 * minuto) {
+      avisos.push("GOES-19 con desfase. Falta la última escena esperada.");
+    }
+    const huecos = new Set(monitor?.filas.filter(f => f.estado !== "observado").map(f => f.objetivo_utc));
+    if (huecos.size) avisos.push(`GOES-19 presenta datos incompletos en ${huecos.size} horarios.`);
+    id("ifs-expirado").hidden = !avisos.length;
+    id("ifs-expirado").textContent = avisos.join(" ");
     id("corrida-nubes").textContent = `${expirado ? "Corrida histórica" : "Corrida IFS"} · ${id("ciclo").textContent} · ${id("periodo").textContent}`;
   };
   comprobarVigencia();
   setInterval(comprobarVigencia, 60_000);
   for (const figura of document.querySelectorAll("[data-monitoreo]")) {
     figura.hidden = !monitor?.figuras.includes(figura.dataset.monitoreo);
-    if (!figura.hidden) figura.querySelector("img").src = `datos/${figura.dataset.monitoreo}`;
+    if (!figura.hidden) figura.querySelector("img").src = recursoVersionado(`datos/${figura.dataset.monitoreo}`);
   }
   for (const figura of document.querySelectorAll("[data-figura]")) {
     if (costa3h && figura.closest("#figuras-costa-previas")) continue;
     figura.hidden = !datos.figuras.includes(figura.dataset.figura);
-    if (!figura.hidden) figura.querySelector("img").src = `datos/${figura.dataset.figura}`;
+    if (!figura.hidden) figura.querySelector("img").src = recursoVersionado(`datos/${figura.dataset.figura}`);
   }
   for (const enlace of document.querySelectorAll("[data-producto]")) {
     enlace.hidden = !datos.productos[enlace.dataset.producto]?.length;

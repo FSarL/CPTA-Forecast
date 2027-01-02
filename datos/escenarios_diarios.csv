@@ -1,81 +1,81 @@
 inicializacion_utc,zona,dia_lima,algoritmo,version,horas_consistentes,horas_parciales,horas_insuficientes,mecanismos,n_consistentes,n_parciales,n_insuficientes
-2027-01-01T00:00:00+00:00,ESTE,2027-01-01,A,1.0.0,19:00,07:00 | 13:00,,07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,2,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-01,B,1.0.0,,19:00,01:00 | 07:00 | 13:00,19:00 Intensificación del viento costero con componente del sur,0,1,3
-2027-01-01T00:00:00+00:00,ESTE,2027-01-01,C,2.0.0,,,01:00 | 07:00 | 13:00,,0,0,3
-2027-01-01T00:00:00+00:00,ESTE,2027-01-01,D,1.0.0,,,01:00 | 07:00 | 19:00,,0,0,3
-2027-01-01T00:00:00+00:00,ESTE,2027-01-02,A,1.0.0,01:00,07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,2,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-02,B,1.0.0,,07:00 | 13:00 | 19:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-02,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-02,D,1.0.0,,,01:00 | 07:00 | 19:00,,0,0,3
-2027-01-01T00:00:00+00:00,ESTE,2027-01-03,A,1.0.0,,01:00 | 07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,3,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-03,B,1.0.0,,01:00 | 07:00 | 13:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-03,C,2.0.0,,13:00,,13:00 Aumento de temperatura diurna previsto,0,1,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-03,D,1.0.0,,,01:00 | 19:00,,0,0,2
-2027-01-01T00:00:00+00:00,ESTE,2027-01-04,A,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,4,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-04,B,1.0.0,,01:00 | 07:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-04,C,2.0.0,13:00,19:00,,13:00 Descenso de temperatura diurna previsto | 19:00 Descenso de temperatura nocturna previsto,1,1,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-04,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
-2027-01-01T00:00:00+00:00,ESTE,2027-01-05,A,1.0.0,01:00 | 19:00,07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,2,2,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-05,B,1.0.0,19:00,07:00 | 13:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,1,2,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-05,C,2.0.0,,13:00,,13:00 Aumento de temperatura diurna previsto,0,1,0
-2027-01-01T00:00:00+00:00,ESTE,2027-01-05,D,1.0.0,,,01:00 | 19:00,,0,0,2
-2027-01-01T00:00:00+00:00,NORTE,2027-01-01,A,1.0.0,,07:00 | 13:00 | 19:00,,07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,3,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-01,B,1.0.0,,19:00,01:00 | 07:00 | 13:00,19:00 Intensificación del viento costero con componente del sur,0,1,3
-2027-01-01T00:00:00+00:00,NORTE,2027-01-01,C,2.0.0,,,01:00 | 07:00 | 13:00,,0,0,3
-2027-01-01T00:00:00+00:00,NORTE,2027-01-01,D,1.0.0,,,01:00 | 07:00 | 19:00,,0,0,3
-2027-01-01T00:00:00+00:00,NORTE,2027-01-02,A,1.0.0,01:00,07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,2,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-02,B,1.0.0,,07:00 | 13:00 | 19:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-02,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-02,D,1.0.0,,,01:00 | 07:00 | 19:00,,0,0,3
-2027-01-01T00:00:00+00:00,NORTE,2027-01-03,A,1.0.0,,01:00 | 07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,3,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-03,B,1.0.0,,01:00 | 07:00 | 13:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-03,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-03,D,1.0.0,,,19:00,,0,0,1
-2027-01-01T00:00:00+00:00,NORTE,2027-01-04,A,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,4,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-04,B,1.0.0,,01:00 | 07:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-04,C,2.0.0,13:00,,,13:00 Descenso de temperatura diurna previsto,1,0,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-04,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
-2027-01-01T00:00:00+00:00,NORTE,2027-01-05,A,1.0.0,01:00,07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,3,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-05,B,1.0.0,,07:00 | 13:00 | 19:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-05,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,NORTE,2027-01-05,D,1.0.0,,,19:00,,0,0,1
-2027-01-01T00:00:00+00:00,OESTE,2027-01-01,A,1.0.0,,07:00 | 13:00 | 19:00,,07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,3,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-01,B,1.0.0,,19:00,01:00 | 07:00 | 13:00,19:00 Intensificación del viento costero con componente del sur,0,1,3
-2027-01-01T00:00:00+00:00,OESTE,2027-01-01,C,2.0.0,,,01:00 | 07:00 | 13:00,,0,0,3
-2027-01-01T00:00:00+00:00,OESTE,2027-01-01,D,1.0.0,,01:00,,01:00 Respaldo físico del pronóstico IFS de nubosidad baja,0,1,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-02,A,1.0.0,01:00,07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,2,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-02,B,1.0.0,,07:00 | 13:00 | 19:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-02,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-02,D,1.0.0,,01:00 | 07:00 | 19:00,,01:00 Respaldo físico del pronóstico IFS de nubosidad baja | 07:00 Respaldo físico del pronóstico IFS de nubosidad baja | 19:00 Respaldo físico del pronóstico IFS de nubosidad baja,0,3,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-03,A,1.0.0,,01:00 | 07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,3,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-03,B,1.0.0,,01:00 | 07:00 | 13:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-03,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-03,D,1.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-04,A,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,4,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-04,B,1.0.0,,01:00 | 07:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-04,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-04,D,1.0.0,,19:00,,19:00 Respaldo físico del pronóstico IFS de nubosidad baja,0,1,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-05,A,1.0.0,01:00,07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,3,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-05,B,1.0.0,19:00,07:00 | 13:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,1,2,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-05,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,OESTE,2027-01-05,D,1.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-01,A,1.0.0,19:00,07:00 | 13:00,,07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,2,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-01,B,1.0.0,,19:00,01:00 | 07:00 | 13:00,19:00 Intensificación del viento costero con componente del sur,0,1,3
-2027-01-01T00:00:00+00:00,SUR,2027-01-01,C,2.0.0,,,01:00 | 07:00 | 13:00,,0,0,3
-2027-01-01T00:00:00+00:00,SUR,2027-01-01,D,1.0.0,,,01:00 | 07:00 | 19:00,,0,0,3
-2027-01-01T00:00:00+00:00,SUR,2027-01-02,A,1.0.0,01:00,07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,2,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-02,B,1.0.0,,07:00 | 13:00 | 19:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-02,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-02,D,1.0.0,,,01:00 | 07:00 | 19:00,,0,0,3
-2027-01-01T00:00:00+00:00,SUR,2027-01-03,A,1.0.0,,01:00 | 07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,3,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-03,B,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,4,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-03,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-03,D,1.0.0,,,01:00 | 19:00,,0,0,2
-2027-01-01T00:00:00+00:00,SUR,2027-01-04,A,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,4,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-04,B,1.0.0,,01:00 | 07:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-04,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-04,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
-2027-01-01T00:00:00+00:00,SUR,2027-01-05,A,1.0.0,01:00 | 19:00,07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,2,2,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-05,B,1.0.0,19:00,07:00 | 13:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,1,2,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-05,C,2.0.0,,,,,0,0,0
-2027-01-01T00:00:00+00:00,SUR,2027-01-05,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,ESTE,2027-01-02,A,1.0.0,,01:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,2,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-02,B,1.0.0,,19:00,01:00 | 07:00 | 13:00,19:00 Intensificación del viento costero con componente del sur,0,1,3
+2027-01-02T00:00:00+00:00,ESTE,2027-01-02,C,2.0.0,,,01:00 | 07:00 | 13:00,,0,0,3
+2027-01-02T00:00:00+00:00,ESTE,2027-01-02,D,1.0.0,,,01:00 | 07:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,ESTE,2027-01-03,A,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,4,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-03,B,1.0.0,,01:00 | 07:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-03,C,2.0.0,13:00,,,13:00 Descenso de temperatura diurna previsto,1,0,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-03,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,ESTE,2027-01-04,A,1.0.0,01:00 | 13:00 | 19:00,07:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,3,1,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-04,B,1.0.0,,01:00 | 07:00 | 13:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur,0,3,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-04,C,2.0.0,07:00,13:00,,07:00 Descenso de temperatura diurna previsto | 13:00 Descenso de temperatura diurna previsto,1,1,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-04,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,ESTE,2027-01-05,A,1.0.0,,01:00 | 07:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,2,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-05,B,1.0.0,,07:00 | 13:00 | 19:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-05,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-05,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,ESTE,2027-01-06,A,1.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-06,B,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,4,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-06,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,ESTE,2027-01-06,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,NORTE,2027-01-02,A,1.0.0,,01:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,2,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-02,B,1.0.0,,19:00,01:00 | 07:00 | 13:00,19:00 Intensificación del viento costero con componente del sur,0,1,3
+2027-01-02T00:00:00+00:00,NORTE,2027-01-02,C,2.0.0,,,01:00 | 07:00 | 13:00,,0,0,3
+2027-01-02T00:00:00+00:00,NORTE,2027-01-02,D,1.0.0,,,19:00,,0,0,1
+2027-01-02T00:00:00+00:00,NORTE,2027-01-03,A,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,4,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-03,B,1.0.0,,01:00 | 07:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-03,C,2.0.0,13:00,,,13:00 Descenso de temperatura diurna previsto,1,0,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-03,D,1.0.0,,,13:00 | 19:00,,0,0,2
+2027-01-02T00:00:00+00:00,NORTE,2027-01-04,A,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,4,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-04,B,1.0.0,,01:00 | 07:00 | 13:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur,0,3,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-04,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-04,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,NORTE,2027-01-05,A,1.0.0,01:00,07:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,1,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-05,B,1.0.0,,07:00 | 13:00 | 19:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-05,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-05,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,NORTE,2027-01-06,A,1.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-06,B,1.0.0,01:00,07:00 | 13:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,1,3,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-06,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,NORTE,2027-01-06,D,1.0.0,,,01:00 | 19:00,,0,0,2
+2027-01-02T00:00:00+00:00,OESTE,2027-01-02,A,1.0.0,,01:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,2,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-02,B,1.0.0,,,01:00 | 07:00 | 13:00,,0,0,3
+2027-01-02T00:00:00+00:00,OESTE,2027-01-02,C,2.0.0,,,01:00 | 07:00 | 13:00,,0,0,3
+2027-01-02T00:00:00+00:00,OESTE,2027-01-02,D,1.0.0,,01:00,,01:00 Respaldo físico del pronóstico IFS de nubosidad baja,0,1,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-03,A,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,4,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-03,B,1.0.0,07:00,01:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,1,2,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-03,C,2.0.0,13:00,,,13:00 Descenso de temperatura diurna previsto,1,0,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-03,D,1.0.0,,19:00,,19:00 Respaldo físico del pronóstico IFS de nubosidad baja,0,1,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-04,A,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,4,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-04,B,1.0.0,,07:00 | 13:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur,0,2,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-04,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-04,D,1.0.0,,01:00 | 13:00 | 19:00,,01:00 Respaldo físico del pronóstico IFS de nubosidad baja | 13:00 Respaldo físico del pronóstico IFS de nubosidad baja | 19:00 Respaldo físico del pronóstico IFS de nubosidad baja,0,3,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-05,A,1.0.0,01:00,07:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,1,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-05,B,1.0.0,19:00,07:00 | 13:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,1,2,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-05,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-05,D,1.0.0,,01:00 | 19:00,,01:00 Respaldo físico del pronóstico IFS de nubosidad baja | 19:00 Respaldo físico del pronóstico IFS de nubosidad baja,0,2,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-06,A,1.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-06,B,1.0.0,01:00,07:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,1,2,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-06,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,OESTE,2027-01-06,D,1.0.0,,13:00 | 19:00,,13:00 Respaldo físico del pronóstico IFS de nubosidad baja | 19:00 Respaldo físico del pronóstico IFS de nubosidad baja,0,2,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-02,A,1.0.0,,01:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,2,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-02,B,1.0.0,,19:00,01:00 | 07:00 | 13:00,19:00 Intensificación del viento costero con componente del sur,0,1,3
+2027-01-02T00:00:00+00:00,SUR,2027-01-02,C,2.0.0,,,01:00 | 07:00 | 13:00,,0,0,3
+2027-01-02T00:00:00+00:00,SUR,2027-01-02,D,1.0.0,,,01:00 | 07:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,SUR,2027-01-03,A,1.0.0,,01:00 | 07:00 | 13:00 | 19:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,0,4,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-03,B,1.0.0,,01:00 | 07:00 | 19:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,0,3,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-03,C,2.0.0,13:00,,,13:00 Descenso de temperatura diurna previsto,1,0,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-03,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,SUR,2027-01-04,A,1.0.0,01:00 | 19:00,07:00 | 13:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 13:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 19:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,2,2,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-04,B,1.0.0,,07:00 | 13:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur,0,2,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-04,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-04,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
+2027-01-02T00:00:00+00:00,SUR,2027-01-05,A,1.0.0,01:00,07:00,,01:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este | 07:00 Condiciones favorables para precipitación asociadas al flujo de humedad desde el este,1,1,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-05,B,1.0.0,19:00,07:00 | 13:00,,07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur | 19:00 Intensificación del viento costero con componente del sur,1,2,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-05,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-05,D,1.0.0,,,13:00 | 19:00,,0,0,2
+2027-01-02T00:00:00+00:00,SUR,2027-01-06,A,1.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-06,B,1.0.0,01:00,07:00 | 13:00,,01:00 Intensificación del viento costero con componente del sur | 07:00 Intensificación del viento costero con componente del sur | 13:00 Intensificación del viento costero con componente del sur,1,2,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-06,C,2.0.0,,,,,0,0,0
+2027-01-02T00:00:00+00:00,SUR,2027-01-06,D,1.0.0,,,01:00 | 13:00 | 19:00,,0,0,3
